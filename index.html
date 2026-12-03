@@ -1,1 +1,100 @@
 
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sufi Music</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b19;color:white;font-family:Arial}
+header{background:#126b4b;padding:25px;text-align:center}
+header h1{font-size:30px;margin:0}
+header p{color:#d8f5e7}
+.search{padding:15px}
+input{width:100%;padding:14px;border:0;border-radius:10px;font-size:16px}
+h2{margin:18px}
+.categories{display:flex;gap:10px;overflow-x:auto;padding:0 15px}
+.categories button{background:#244a3c;color:white;border:1px solid #54846c;border-radius:20px;padding:12px 18px;white-space:nowrap}
+.categories button.active{background:#16a36a}
+.songs{padding:10px 15px}
+.song{background:#1d302b;padding:15px;margin:12px 0;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.song small{color:#b8d4c8}
+.play{background:#16a36a;color:white;border:0;padding:10px 16px;border-radius:20px}
+.player{position:sticky;bottom:0;background:#126b4b;padding:17px;text-align:center}
+footer{text-align:center;padding:20px;color:#b8d4c8}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎵 Sufi Music</h1>
+<p>Qawwali | Sufi | Naat Sharif</p>
+</header>
+
+<div class="search">
+<input id="search" placeholder="Search Music...">
+</div>
+
+<h2>Explore Music</h2>
+<div class="categories">
+<button class="active" onclick="filterMusic('All',this)">All</button>
+<button onclick="filterMusic('Qawwali',this)">Qawwali</button>
+<button onclick="filterMusic('Sufi',this)">Sufi Music</button>
+<button onclick="filterMusic('Naat',this)">Naat Sharif</button>
+</div>
+
+<h2>Music Collection</h2>
+<div class="songs" id="songs"></div>
+
+<div class="player">
+<p id="now">🎵 Select Your Favourite Music</p>
+</div>
+
+<footer>© 2026 Sufi Music</footer>
+
+<script>
+const music=[
+{name:"Traditional Qawwali Collection",type:"Qawwali"},
+{name:"Classic Qawwali",type:"Qawwali"},
+{name:"Sufi Kalam Collection",type:"Sufi"},
+{name:"Spiritual Sufi Music",type:"Sufi"},
+{name:"Beautiful Naat Collection",type:"Naat"},
+{name:"Islamic Naat Sharif",type:"Naat"}
+];
+
+let current="All";
+
+function showMusic(){
+let query=document.getElementById("search").value.toLowerCase();
+let list=music.filter(s=>
+(current==="All"||s.type===current)&&
+s.name.toLowerCase().includes(query)
+);
+document.getElementById("songs").innerHTML=list.map(s=>
+`<div class="song">
+<div>🎵 <b>${s.name}</b><br><small>${s.type}</small></div>
+<button class="play" onclick="selectMusic('${s.name}')">Play</button>
+</div>`
+).join("")||"<p>No music found</p>";
+}
+
+function filterMusic(type,button){
+current=type;
+document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+showMusic();
+}
+
+function selectMusic(name){
+document.getElementById("now").innerText="Selected: "+name;
+alert("Audio link add karna abhi baqi hai.");
+}
+
+document.getElementById("search").addEventListener("input",showMusic);
+showMusic();
+</script>
+
+</body>
+</html>
+
